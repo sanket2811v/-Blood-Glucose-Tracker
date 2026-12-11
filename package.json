@@ -1,0 +1,17 @@
+{
+  "name": "sweety-blood-glucose-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sweety - Blood Glucose Tracker (Single-Port Express + Vite Full Stack Application)",
+  "scripts": {
+    "dev": "npm --prefix server run dev",
+    "start": "npm --prefix server start",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "db:seed": "node server/prisma/seed.js",
+    "prisma:generate": "node ./server/node_modules/prisma/build/index.js generate --schema=server/prisma/schema.prisma",
+    "prisma:migrate": "node ./server/node_modules/prisma/build/index.js migrate dev --schema=server/prisma/schema.prisma",
+    "prisma:studio": "node ./server/node_modules/prisma/build/index.js studio --schema=server/prisma/schema.prisma"
+  }
+}
