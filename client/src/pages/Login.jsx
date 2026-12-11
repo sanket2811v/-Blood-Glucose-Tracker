@@ -59,14 +59,16 @@ function Login() {
     <AuthLayout
       title="Welcome back"
       subtitle="Sign in to access your blood glucose tracker."
+      panelTitle="Welcome back to Sweety"
+      panelSubtitle="Pick up right where you left off. Your daily logs and monthly reports are ready."
     >
       {error && (
         <div
           role="alert"
-          className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+          className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#DC2626]/30 bg-rose-50 p-3.5 text-sm text-[#DC2626] break-words"
         >
-          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-rose-600" />
-          <span>{error}</span>
+          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+          <span className="min-w-0">{error}</span>
         </div>
       )}
 
@@ -74,12 +76,12 @@ function Login() {
         <div>
           <label
             htmlFor="login-email"
-            className="block text-sm font-medium text-slate-700 mb-1.5"
+            className="block text-sm font-medium text-[#172033] mb-1.5"
           >
             Email address
           </label>
           <div className="relative">
-            <Mail className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Mail className="h-4 w-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="login-email"
               name="email"
@@ -88,7 +90,7 @@ function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#172033] placeholder:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 transition-shadow"
               required
             />
           </div>
@@ -97,12 +99,12 @@ function Login() {
         <div>
           <label
             htmlFor="login-password"
-            className="block text-sm font-medium text-slate-700 mb-1.5"
+            className="block text-sm font-medium text-[#172033] mb-1.5"
           >
             Password
           </label>
           <div className="relative">
-            <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Lock className="h-4 w-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="login-password"
               name="password"
@@ -111,14 +113,14 @@ function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+              className="w-full min-h-[44px] rounded-xl border border-[#E2E8F0] bg-white pl-10 pr-11 py-2.5 text-sm text-[#172033] placeholder:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 transition-shadow"
               required
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+              className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] hover:text-[#172033] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -132,7 +134,7 @@ function Login() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+          className="btn-3d w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>
@@ -145,15 +147,23 @@ function Login() {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
-        Don&apos;t have an account?{' '}
+      <div className="mt-6 pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-[#64748B]">
+        <p>
+          Don&apos;t have an account?{' '}
+          <Link
+            to="/register"
+            className="font-semibold text-[#0D9488] hover:text-[#0F766E]"
+          >
+            Create one
+          </Link>
+        </p>
         <Link
-          to="/register"
-          className="font-semibold text-teal-600 hover:text-teal-700"
+          to="/"
+          className="text-xs font-medium text-[#64748B] hover:text-[#172033]"
         >
-          Create one
+          Home
         </Link>
-      </p>
+      </div>
     </AuthLayout>
   );
 }
